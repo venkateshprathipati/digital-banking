@@ -22,13 +22,18 @@ public class KafkaConsumerErrorHandlerConfig {
     @Bean
     public DeadLetterPublishingRecoverer deadLetterPublishingRecoverer(
             KafkaTemplate<String, Object> kafkaTemplate) {
-        return new DeadLetterPublishingRecoverer(
+
+        DeadLetterPublishingRecoverer recoverer =
+         new DeadLetterPublishingRecoverer(
                 kafkaTemplate,
                 (consumerRecord, exception) -> new TopicPartition(
                         consumerRecord.topic() + ".DLT",
                         consumerRecord.partition()
                 )
         );
+        //Do not consider recovery successful when DLT publishing fails.
+        recoverer.setFailIfSendResultIsError(true);
+        return recoverer;
     }
 
     @Bean
