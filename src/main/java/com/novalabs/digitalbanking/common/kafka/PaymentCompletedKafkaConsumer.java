@@ -11,10 +11,17 @@ import org.springframework.stereotype.Component;
 public class PaymentCompletedKafkaConsumer {
 
     @KafkaListener(
-            topics = KafkaConfig.PAYMENT_COMPLETED_TOPIC,
-            groupId = "transaction-service"
+            topics = KafkaConfig.PAYMENT_COMPLETED_TOPIC
     )
     public void consume(PaymentCompletedEvent event){
+
+        if ("11111111-1111-1111-1111-111111111111"
+                .equals(event.paymentReference())) {
+
+            throw new IllegalStateException(
+                    "Simulated Kafka consumer failure for DLT testing"
+            );
+        }
         log.info(
                 "Kafka payment.completed consumed. " +
                         "paymentReference={}, sourceAccountId={}, " +
@@ -24,6 +31,10 @@ public class PaymentCompletedKafkaConsumer {
                 event.destinationAccountId(),
                 event.amount(),
                 event.currency()
+        );
+        System.out.println(
+                "Received payment event: "
+                        + event.paymentReference()
         );
     }
 }

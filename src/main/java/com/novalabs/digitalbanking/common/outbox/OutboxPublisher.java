@@ -1,7 +1,5 @@
 package com.novalabs.digitalbanking.common.outbox;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.novalabs.digitalbanking.common.kafka.PaymentEventProducer;
 import com.novalabs.digitalbanking.payment.event.PaymentCompletedEvent;
@@ -20,7 +18,6 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class OutboxPublisher {
 
-    //private static final int MAX_RETRIES = 10;
     private static final int ACK_TIMEOUT_SECONDS = 10;
 
     private final OutboxClaimService claimService;

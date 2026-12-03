@@ -53,6 +53,8 @@ spring:
 
   kafka:
     bootstrap-servers: localhost:9092
+    listener:
+      concurrency: 3
 
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -66,11 +68,12 @@ spring:
         linger.ms: 5
 
     consumer:
-      group-id: transaction-service
+      group-id: ${KAFKA_CONSUMER_GROUP_ID:transaction-service}
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       auto-offset-reset: earliest
       properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
         spring.json.trusted.packages: "com.novalabs.digitalbanking.payment.event"
 
 server:
